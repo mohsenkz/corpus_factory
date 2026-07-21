@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-corpus-factory"
+version = "0.1.0"
+description = "Agentic Corpus Factory: engineered pipeline with Foster-Lyapunov stability instrumentation (Section 5 harness)"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pydantic>=2.6",
+  "faiss-cpu>=1.8; platform_system != 'Darwin' or platform_machine != 'arm64'",
+  "sentence-transformers>=2.7",
+  "litellm>=1.40",
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["acf*"]
